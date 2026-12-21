@@ -1,44 +1,33 @@
-# simple-webshell-py
+# ShellLab — defensive shell simulation
 
-A simple reverse / web shell in python.
+A browser-local, read-only investigation playground, revisiting Andrew Wurster's 2021 Python web-shell research as a safe educational interface. Prototype v0.1.0; Apache-2.0.
 
-This code was a simple exercise used for extended testing of EDR and SIEM platforms to try and avoid, but also encourage detection.
+## Start in 60 seconds
 
-After finding great inspiration from various online sources, this quick and dirty code has been chopped up, documented and modified for fleixbility and readability. 
+Open the static demo from a clean checkout:
+```sh
+python3 -m http.server 8000 --bind 127.0.0.1 --directory public
+```
+Then open http://127.0.0.1:8000. Only the public/ directory is intended for serving. No build, accounts, API, backend or package installation.
 
-https://backdoorshell.gitbooks.io/oscp-useful-links/content/backdoorsweb-shells.html
-https://github.com/security-cheatsheet/reverse-shell-cheatsheet
-https://github.com/swisskyrepo/PayloadsAllTheThings/blob/master/Methodology%20and%20Resources/Reverse%20Shell%20Cheatsheet.md
-https://www.thepythoncode.com/article/create-reverse-shell-python
+Case 01 starts with fictional telemetry from a web service, a child process and a documentation-address connection. Use the virtual terminal or suggested observation buttons to inspect the case, compare the telemetry, and contain the virtual session. Expand an evidence row to inspect its fields. Filter by category or notices; export the visible evidence and reset.
 
-# Usage
+## Safety and scope
 
-On the attacker host:
+- **Simulation only:** the terminal is a finite map of exact, read-only input strings to fixed responses. No interpreter, shell, subprocess, filesystem access, sockets, real host controls or arbitrary execution. Rejects unknown and composite input; a rejected event does not retain its raw input. User-entered text is shown locally in the terminal only. Do not enter real credentials or host details.
+- All telemetry is generated locally, with fictional identities and reserved documentation IP ranges. Containment only changes local simulation state. No assertion of actual compromise or actual containment. Do not use this as a detector, endpoint management system or incident evidence generator.
+- No network after local asset loading; strict content policy disables outbound connections. No analytics, external assets or automatic downloads. Input max 120 characters, transcript max 150 lines and telemetry max 200 retained events. Reset clears case memory; only the explicit theme choice is persisted. Downloaded evidence is not removed by reset.
+- The legacy listener.py and shell.py remain unchanged as historical research, outside public/. They involve real network/command execution and are **not part of ShellLab**. Do not serve or run them as part of this demo. History preserves the original references and attribution.
+- The demo provides inert evidence downloads, not executable packages.
 
-    attacker@ip-x-x-x-x:~$ python3 /tmp/listener.py
-    [*] Listening on 0.0.0.0:4444
-    [*] Shell from: ('y.y.y.y', 49957)
-    yars> ls -lah
-    total 32
-    drwxr-xr-x   7 neu  foo   224B Feb 10 21:48 .
-    drwxr-xr-x   6 neu  foo   192B Feb 10 21:48 ..
-    drwxr-xr-x  12 neu  foo   384B Feb 10 21:48 .git
-    -rw-r--r--   1 neu  foo   1.0K Feb 10 21:48 LICENSE
-    -rw-r--r--   1 neu  foo   248B Feb 10 21:48 README.md
-    -rwxr-xr-x   1 neu  foo   1.7K Feb 10 23:16 listener.py
-    -rwxr-xr-x   1 neu  foo   1.0K Feb 10 23:14 shell.py
+## Evidence and agent interoperability
 
-    yars> ping 1.1.1.1 -c 4
-    PING 1.1.1.1 (1.1.1.1): 56 data bytes
-    64 bytes from 1.1.1.1: icmp_seq=0 ttl=59 time=33.694 ms
-    64 bytes from 1.1.1.1: icmp_seq=1 ttl=59 time=10.370 ms
-    64 bytes from 1.1.1.1: icmp_seq=2 ttl=59 time=9.607 ms
-    64 bytes from 1.1.1.1: icmp_seq=3 ttl=59 time=11.022 ms
+JSON: schemaVersion 1, projectType loglab, metadata.synthetic true and payload.events array. Fields include UTC time, source, actor, event, outcome, IP, target, category, severity and event ID. CSV has the same columns and formula prefix protection. In LogLab v0.2.1, ShellLab is mapped to Other and the shelllab.* event prefix remains searchable; category/severity/ID are not retained by LogLab's generic adapter. JSON/CSV contain only generated fictional records, never raw typed input. Print/PDF prints the filtered evidence list; expand details before printing if desired.
 
-On the victim host:
+No host-specific AI API required. Standalone first; Claude/ChatGPT embedding has not been tested. Agents should read AGENTS.md and DECISIONS.md before modifying.
 
-    victim@neu:~$ python3 /tmp/shell.py --host x.x.x.x
-    [+] Listener: Welcome!!!
-    [+] Command rcvd: ls -lah
-    [+] Command rcvd: ping 1.1.1.1 -c 4
+## Test and deployment
 
+`node --test tests.mjs`
+
+Cloudflare Pages project: `awurster-shelllab-stage`; production branch: `main`; preview deployments from feature branches. Build command: `node --test tests.mjs`; output directory: `public`. Never serve the repository root. Every frontend PR must have a successful branch preview, browser QA and owner approval before merge. Deploy only public/ as static files. Preserve the license and source attribution. Keep all asset query strings, module imports and footer version aligned to avoid mixed cache versions; no production deployment yet. See QA.md for actual test results and outstanding checks.

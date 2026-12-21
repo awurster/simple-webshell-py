@@ -1,0 +1,29 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; connect-src 'none'; img-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'; worker-src 'none'">
+<title>ShellLab — defensive shell simulation</title>
+<link rel="stylesheet" href="tokens.css?v=0.1.0"><link rel="stylesheet" href="components.css?v=0.1.0"><link rel="stylesheet" href="styles.css?v=0.1.0">
+<script defer src="theme-toggle.js?v=0.1.0"></script><script type="module" src="app.js?v=0.1.0"></script>
+</head><body><main>
+<header class="top"><div><h1>ShellLab</h1><p>Explore a simulated web session. Investigate the evidence.</p></div>
+<button type="button" class="theme-switch" data-theme-toggle data-theme-key="shelllab-theme" role="switch" aria-label="Dark mode" aria-checked="false" title="Toggle light / dark mode">
+<span class="theme-switch__icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3M4.93 4.93l2.12 2.12m9.9 9.9 2.12 2.12M4.93 19.07l2.12-2.12m9.9-9.9 2.12-2.12"/></svg></span>
+<span class="theme-switch__icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"><path d="M20.9 13.35A9 9 0 0 1 10.65 3.1a9 9 0 1 0 10.25 10.25Z"/></svg></span></button></header>
+<section class="brief"><div><h2>Case 01 · Unexpected web session</h2><p>A monitoring system flagged a child process under a fictional web service. Inspect the virtual host, identify observable evidence, then contain the session.</p></div><div class="sim-badge">● Simulation only</div></section>
+<section class="metrics" aria-label="Lab summary"><div><span>Session</span><strong id="session">Active</strong></div><div><span>Observed events</span><strong id="total">0</strong></div><div><span>Notices</span><strong id="notices">0</strong></div><div><span>Investigation</span><strong id="progress">0 / 5</strong></div></section>
+<div class="workspace">
+<section class="panel terminal-panel" aria-label="Virtual terminal">
+<div class="panel-head"><div><h2>Virtual terminal</h2><p class="meta">demo-web-01 · read-only</p></div><button id="reset" type="button" title="Reset lab">Reset lab</button></div>
+<div class="terminal" role="log" aria-label="Simulated command output" aria-live="polite" id="terminal" tabindex="0"></div>
+<form id="command-form"><label class="sr-only" for="command">Virtual command</label><span class="prompt" aria-hidden="true">❯</span><input id="command" type="text" maxlength="120" spellcheck="false" autocomplete="off" placeholder="Type help" required><button type="submit">Run</button></form>
+<div id="suggestions" class="suggestions" aria-label="Suggested read-only commands"></div>
+<p class="meta">Commands are fixed browser responses. Nothing executes on your computer. Do not enter real credentials or host details.</p>
+</section>
+<section class="panel evidence-panel"><div class="panel-head"><div><h2>Defensive telemetry</h2><p class="meta">Synthetic evidence · newest first</p></div><button id="contain">Contain session</button></div>
+<div class="filters"><label>Category <select id="category"><option>All</option><option>Web</option><option>Process</option><option>File</option><option>Network</option><option>Response</option></select></label><label class="check"><input type="checkbox" id="only-notices"> Notices only</label></div>
+<div class="event-list" id="events" aria-live="off"></div><p class="meta" id="shown"></p>
+<div class="exports" aria-label="Export filtered synthetic evidence"><button id="json">JSON</button><button id="csv">CSV</button><button id="print">Print / PDF</button></div>
+<p class="meta">Exports contain fictional evidence only. JSON and CSV can be imported into LogLab.</p></section></div>
+<section class="panel checkpoints"><div><h2>Investigation checklist</h2><p class="meta">Checkpoints follow completed observations, not proof of compromise.</p></div><div id="checkpoints" class="checkpoint-list"></div><p id="status" role="status" class="meta">Lab ready.</p></section>
+</main><footer class="project-footer" aria-label="Project information"><span>Created by <a href="https://awurster.com">Andrew Wurster</a></span><span aria-hidden="true">·</span><a href="https://github.com/awurster/simple-webshell-py">GitHub</a><span aria-hidden="true">·</span><span>v0.1.0 · Prototype</span></footer>
+</body></html>
