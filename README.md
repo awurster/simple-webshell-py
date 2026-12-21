@@ -30,4 +30,4 @@ No host-specific AI API required. Standalone first; Claude/ChatGPT embedding has
 
 `node --test tests.mjs`
 
-Deploy only public/ as static files after owner approval and browser QA. Preserve the license and source attribution. Keep all asset query strings, module imports and footer version aligned to avoid mixed cache versions; no production deployment yet. See QA.md for actual test results and outstanding checks.
+Cloudflare Pages project: `awurster-shelllab-stage`; production branch: `main`; preview deployments from feature branches. Build command: `node --test tests.mjs`; output directory: `public`. Never serve the repository root. Every frontend PR must have a successful branch preview, browser QA and owner approval before merge. Deploy only public/ as static files. Preserve the license and source attribution. Keep all asset query strings, module imports and footer version aligned to avoid mixed cache versions; no production deployment yet. See QA.md for actual test results and outstanding checks.
