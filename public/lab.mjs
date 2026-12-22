@@ -1,6 +1,7 @@
 // ShellLab is a finite, read-only browser simulation. These are literal responses,
 // not commands sent to a shell, network, filesystem, or interpreter.
-export const VERSION='0.1.0', LIMIT=200;
+import {parseFixturePacket} from './fixtures.mjs?v=0.2.0';
+export const VERSION='0.2.0', LIMIT=200;
 const IP='192.0.2.44', ACTOR='web-service@lab.example.invalid';
 const START=Date.UTC(2026,0,15,12,0,0);
 const COMMANDS=Object.freeze({
@@ -29,7 +30,7 @@ function add(state,category,event,target,severity='info',outcome='SUCCESS'){
  return item;
 }
 export function createLab(){
- const state={nextId:0,events:[],completed:new Set(),contained:false};
+ const state={nextId:0,events:[],completed:new Set(),contained:false,imported:new Set()};
  add(state,'Web','request.observed','/health');
  add(state,'Web','request.observed','/demo','notice');
  add(state,'Process','child.observed','web-service → demo-session','notice');
@@ -54,6 +55,17 @@ export function contain(state){
  if(state.contained)return false;
  state.contained=true;state.completed.add('contain');
  add(state,'Response','session.contained','demo-session','notice');return true;
+}
+// Only exact built-in fictional packets are accepted. No imported text is retained.
+export function importFixture(state,text){
+ if(state.contained)return {ok:false,message:'Session contained. Reset the lab before importing.'};
+ const scenario=parseFixturePacket(text);
+ if(!scenario)return {ok:false,message:'Not a supported ShellLab fixture. Generate a fresh scenario using the offline companion.'};
+ if(state.imported.has(scenario.id))return {ok:false,message:'This scenario is already imported. Reset the lab to replay it.'};
+ state.imported.add(scenario.id);
+ add(state,'Response','fixture.imported',scenario.title);
+ for(const obs of scenario.observations)add(state,obs.category,obs.event,obs.target,obs.severity);
+ return {ok:true,count:scenario.observations.length,message:scenario.title+' imported · '+scenario.observations.length+' synthetic observations plus an import audit event.'};
 }
 export function filterEvents(state,category='All',notices=false){
  return state.events.filter(e=>(category==='All'||e.category===category)&&(!notices||e.severity==='notice'));
