@@ -1,9 +1,10 @@
 <!doctype html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; connect-src 'none'; img-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'; worker-src 'none'">
+<meta name="robots" content="noindex">
 <title>ShellLab — defensive shell simulation</title>
-<link rel="stylesheet" href="tokens.css?v=0.1.0"><link rel="stylesheet" href="components.css?v=0.1.0"><link rel="stylesheet" href="styles.css?v=0.1.0">
-<script defer src="theme-toggle.js?v=0.1.0"></script><script type="module" src="app.js?v=0.1.0"></script>
+<link rel="stylesheet" href="tokens.css?v=0.2.0"><link rel="stylesheet" href="components.css?v=0.2.0"><link rel="stylesheet" href="styles.css?v=0.2.0">
+<script defer src="theme-toggle.js?v=0.2.0"></script><script type="module" src="app.js?v=0.2.0"></script>
 </head><body><main>
 <header class="top"><div><h1>ShellLab</h1><p>Explore a simulated web session. Investigate the evidence.</p></div>
 <button type="button" class="theme-switch" data-theme-toggle data-theme-key="shelllab-theme" role="switch" aria-label="Dark mode" aria-checked="false" title="Toggle light / dark mode">
@@ -11,6 +12,12 @@
 <span class="theme-switch__icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"><path d="M20.9 13.35A9 9 0 0 1 10.65 3.1a9 9 0 1 0 10.25 10.25Z"/></svg></span></button></header>
 <section class="brief"><div><h2>Case 01 · Unexpected web session</h2><p>A monitoring system flagged a child process under a fictional web service. Inspect the virtual host, identify observable evidence, then contain the session.</p></div><div class="sim-badge">● Simulation only</div></section>
 <section class="metrics" aria-label="Lab summary"><div><span>Session</span><strong id="session">Active</strong></div><div><span>Observed events</span><strong id="total">0</strong></div><div><span>Notices</span><strong id="notices">0</strong></div><div><span>Investigation</span><strong id="progress">0 / 5</strong></div></section>
+<section class="panel companion-panel" aria-labelledby="companion-title">
+<div class="panel-head"><div><h2 id="companion-title">Offline telemetry companion</h2><p class="meta">Replay an additional fictional alert. No software installation or network connection.</p></div><a class="download-link" href="companion.html?v=0.2.0" download="shelllab-companion-v0.2.0.html">Download companion</a></div>
+<ol class="companion-steps"><li>Open the downloaded HTML file locally.</li><li>Select a scenario and save its fixture JSON.</li><li>Select the JSON here and import it into the active investigation.</li></ol>
+<div class="companion-import"><label for="fixture-file">Scenario JSON<input id="fixture-file" type="file" accept=".json,application/json"></label><button id="fixture-import" type="button" disabled>Import scenario</button></div>
+<p class="meta" id="fixture-status" role="status">No scenario imported. Only exact companion-generated fixtures are accepted.</p>
+</section>
 <div class="workspace">
 <section class="panel terminal-panel" aria-label="Virtual terminal">
 <div class="panel-head"><div><h2>Virtual terminal</h2><p class="meta">demo-web-01 · read-only</p></div><button id="reset" type="button" title="Reset lab">Reset lab</button></div>
@@ -25,5 +32,5 @@
 <div class="exports" aria-label="Export filtered synthetic evidence"><button id="json">JSON</button><button id="csv">CSV</button><button id="print">Print / PDF</button></div>
 <p class="meta">Exports contain fictional evidence only. JSON and CSV can be imported into LogLab.</p></section></div>
 <section class="panel checkpoints"><div><h2>Investigation checklist</h2><p class="meta">Checkpoints follow completed observations, not proof of compromise.</p></div><div id="checkpoints" class="checkpoint-list"></div><p id="status" role="status" class="meta">Lab ready.</p></section>
-</main><footer class="project-footer" aria-label="Project information"><span>Created by <a href="https://awurster.com">Andrew Wurster</a></span><span aria-hidden="true">·</span><a href="https://github.com/awurster/simple-webshell-py">GitHub</a><span aria-hidden="true">·</span><span>v0.1.0 · Prototype</span></footer>
+</main><footer class="project-footer" aria-label="Project information"><span>Created by <a href="https://awurster.com">Andrew Wurster</a></span><span aria-hidden="true">·</span><a href="https://github.com/awurster/simple-webshell-py">GitHub</a><span aria-hidden="true">·</span><span>v0.2.0 · Prototype</span></footer>
 </body></html>
