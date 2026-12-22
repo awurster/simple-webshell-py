@@ -10,3 +10,9 @@
 - 15 Node tests passed (9 original + 6 new). Exact fixture packet validation, malformed/modified/oversized payload rejection, duplicate and containment gates, reset, bounded evidence, export schema and generated companion CSP integrity all passed.
 - Browser smoke test authored at scripts/qa-browser.py; local run could not start Chromium because the executable behind the wrapper was missing. Download, print, real-browser CSP/network enforcement, mobile UX and interactive QA remain pending.
 - No production merge or portfolio link planned in this workstream. Preview is a draft PR for further QA.
+
+## Additional v0.2.0 local lab integration QA
+
+- Eight Python unittest integration cases passed over genuine temporary IPv4 loopback ports. Verified separate token scopes, expiry, finite schema, body limit, Host/Origin checks, route and method rejection, duplicate prevention, stop state, counters, fixture audit/termination events and no arbitrary input retention.
+- Python source compiled and embedded browser dashboard JS syntax checked. Actual browser dashboard rendering, file download UI, CSP enforcement and responsive layout remain unverified locally due to missing Chromium executable. Tests verify the CSP header and content hashes as configured, not full browser behavior.
+- Public Node test/build gate remains in effect; local lab uses standard library only and is outside public/.
